@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!--Import Google Icon Font-->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- Compiled and minified CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Full-page background gradient */
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0a192f, #1e3a8a);
+        font-family: "Roboto", sans-serif;
+        color: #e0e7ff;
+      }
+
+      /* Center card and give it a semi-transparent dark background */
+      @media (min-width: 1200px) {
+        .card {
+          margin-left: auto;
+          width: 60%;
+          margin-right: auto;
+        }
+      }
+
+      .card {
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Input field text colors for dark background */
+      .input-field input,
+      .input-field textarea {
+        color: #e0e7ff;
+      }
+      .input-field label {
+        color: #9ca3af;
+      }
+      .input-field input:focus + label,
+      .input-field textarea:focus + label {
+        color: #60a5fa !important;
+      }
+      .input-field input:focus,
+      .input-field textarea:focus {
+        border-bottom: 1px solid #60a5fa !important;
+        box-shadow: 0 1px 0 0 #60a5fa !important;
+      }
+
+      /* Button styling */
+      .btn {
+        background: linear-gradient(90deg, #2563eb, #1d4ed8);
+        border-radius: 6px;
+      }
+      .btn:hover {
+        background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      }
+
+      /* Toast styling */
+      .rounded {
+        border-radius: 8px !important;
+      }
+
+      /* Heading */
+      h2.header {
+        color: #bfdbfe;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col s12">
+          <h2 class="header center">CONTACT US</h2>
+          <div class="card horizontal">
+            <div class="card-stacked">
+              <div class="card-content">
+                <div class="row">
+                  <div class="row">
+                    <div class="input-field col s6">
+                      <i class="material-icons prefix">account_circle</i>
+                      <input id="name" type="text" class="validate" />
+                      <label for="name">Your Name</label>
+                    </div>
+                    <div class="input-field col s6">
+                      <i class="material-icons prefix">phone</i>
+                      <input id="phone" type="tel" class="validate" />
+                      <label for="phone">Telephone</label>
+                    </div>
+                    <div class="input-field col s12">
+                      <i class="material-icons prefix">mail</i>
+                      <input id="mail" type="tel" class="validate" />
+                      <label for="mail">Your Email</label>
+                    </div>
+                    <div class="input-field col s12">
+                      <i class="material-icons prefix">message</i>
+                      <textarea
+                        id="msg"
+                        class="materialize-textarea"
+                      ></textarea>
+                      <label for="msg">Your Message</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-action">
+                <button
+                  class="btn waves-effect waves-light"
+                  name="sendBtn"
+                  id="sendBtn"
+                >
+                  SEND
+                  <i class="material-icons right">send</i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <script type="text/javascript">
+      const name = document.querySelector("#name");
+      const phone = document.querySelector("#phone");
+      const email = document.querySelector("#mail");
+      const msg = document.querySelector("#msg");
+
+      const sendBtn = document.querySelector("#sendBtn");
+      sendBtn.addEventListener("click", sendRequest);
+      function sendRequest(e) {
+        e.preventDefault();
+
+        const data = {
+          name: name.value,
+          phone: phone.value,
+          email: email.value,
+          msg: msg.value,
+        };
+        fetch("/sendmail", {
+          method: "post",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+          .then((res) => {
+            return res.json();
+          })
+          .then((data) => {
+            if (data.msg === "Success") {
+              name.value = "";
+              phone.value = "";
+              email.value = "";
+              msg.value = "";
+              M.toast({
+                html: "Mail Successfully Sent !!!",
+                classes: "rounded",
+              });
+            } else {
+              M.toast({ html: data.msg });
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+    </script>
+  </body>
+</html>
